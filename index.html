@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mzansi Hustle 🛒</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="game">
+
+  <!-- HEADER -->
+  <div id="hdr">
+    <div>
+      <div id="logo">🛒 Mzansi<span>Hustle</span> <span id="level-badge">Spaza Owner</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">Township Business Empire Simulator</div>
+    </div>
+    <div id="hdr-stats">
+      <div class="hstat">
+        <div class="hstat-val" id="cash-display">R 250</div>
+        <div class="hstat-lbl">💰 Cash</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="income-display">R 0/s</div>
+        <div class="hstat-lbl">📈 Income</div>
+      </div>
+      <div class="hstat">
+        <div><div id="rep-bar"><div id="rep-fill" style="width:30%"></div></div></div>
+        <div class="hstat-lbl">⭐ Reputation <span id="rep-val">30</span>%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOAD SHEDDING BANNER -->
+  <div id="loadshed-bar">
+    ⚡ LOAD SHEDDING STAGE <span id="ls-stage">2</span> —
+    Income reduced by <span id="ls-pct">40</span>%! Generator needed! 🕯️
+  </div>
+
+  <!-- NEWS TICKER -->
+  <div id="ticker">
+    <span id="ticker-inner">
+      🚕 Taxi association calls for stayaway...
+      📻 SABC reports strong consumer spending...
+      🌽 Mealies prices up at Joburg market...
+      ⚡ Eskom announces Stage 2 load shedding...
+      🛍️ Black Friday coming in 14 days...
+    </span>
+  </div>
+
+  <div id="main">
+
+    <!-- LEFT NAV -->
+    <div id="left">
+      <button class="nav-btn active" onclick="showSection('businesses')" id="nav-businesses">
+        <span class="nav-icon">🏪</span> My Businesses
+      </button>
+      <button class="nav-btn" onclick="showSection('market')" id="nav-market">
+        <span class="nav-icon">🛒</span> Market
+      </button>
+      <button class="nav-btn" onclick="showSection('upgrades')" id="nav-upgrades">
+        <span class="nav-icon">⚡</span> Upgrades
+      </button>
+      <button class="nav-btn" onclick="showSection('staff')" id="nav-staff">
+        <span class="nav-icon">👥</span> Staff
+      </button>
+      <button class="nav-btn" onclick="showSection('events')" id="nav-events">
+        <span class="nav-icon">📰</span> Events
+        <span class="nav-badge" id="events-badge">0</span>
+      </button>
+      <button class="nav-btn" onclick="showSection('stats')" id="nav-stats">
+        <span class="nav-icon">📊</span> Stats
+      </button>
+      <div style="flex:1"></div>
+      <div style="padding:12px;font-size:11px;color:var(--muted);border-top:1px solid var(--border)">
+        <div>Day <span id="game-day" style="color:var(--gold);font-weight:700">1</span></div>
+        <div id="time-of-day" style="color:var(--muted)">Morning</div>
+        <div id="season-tag" style="color:var(--green);margin-top:4px"></div>
+      </div>
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div id="center">
+
+      <!-- BUSINESSES TAB -->
+      <div id="sec-businesses" class="section active">
+        <div class="card">
+          <div class="card-title">🏪 Your Township Empire</div>
+          <div id="shop-area"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn btn-gold btn-sm" onclick="collectAll()">💰 Collect All</button>
+            <button class="btn btn-green btn-sm" onclick="reinvestAll()">🔄 Reinvest Earnings</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Today's Performance</div>
+          <div class="two-col">
+            <div>
+              <div class="meter"><span>🛒 Customers</span><span id="customers-today" class="highlight">0</span></div>
+              <div class="meter"><span>💸 Sales</span><span id="sales-today" class="highlight">R 0</span></div>
+              <div class="meter"><span>😊 Satisfaction</span><span id="satisfaction" class="highlight">85%</span></div>
+            </div>
+            <div>
+              <div class="meter"><span>📦 Stock Level</span></div>
+              <div class="prog-wrap"><div class="prog-bar" id="stock-bar" style="width:80%;background:var(--green)"></div></div>
+              <div class="meter"><span>⚡ Power</span></div>
+              <div class="prog-wrap"><div class="prog-bar" id="power-bar" style="width:100%;background:var(--blue)"></div></div>
+              <div class="meter"><span>🚦 Operations</span></div>
+              <div class="prog-wrap"><div class="prog-bar" id="ops-bar" style="width:75%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📝 Business Log</div>
+          <div id="log"></div>
+        </div>
+      </div>
+
+      <!-- MARKET TAB -->
+      <div id="sec-market" class="section">
+        <div class="card">
+          <div class="card-title">🛒 Buy New Businesses</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">
+            Expand your empire across the township. Each business unlocks at a reputation milestone.
+          </div>
+          <div id="market-list"></div>
+        </div>
+      </div>
+
+      <!-- UPGRADES TAB -->
+      <div id="sec-upgrades" class="section">
+        <div class="card">
+          <div class="card-title">⚡ Upgrades &amp; Improvements</div>
+          <div id="upgrades-list"></div>
+        </div>
+      </div>
+
+      <!-- STAFF TAB -->
+      <div id="sec-staff" class="section">
+        <div class="card">
+          <div class="card-title">👥 Township Staff</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">
+            Hire local talent from the township. Staff reduce manual work and boost income.
+          </div>
+          <div id="staff-list"></div>
+        </div>
+      </div>
+
+      <!-- EVENTS TAB -->
+      <div id="sec-events" class="section">
+        <div class="card">
+          <div class="card-title">📰 Events History</div>
+          <div id="events-history" style="font-size:12px"></div>
+        </div>
+      </div>
+
+      <!-- STATS TAB -->
+      <div id="sec-stats" class="section">
+        <div class="card">
+          <div class="card-title">📊 Business Statistics</div>
+          <div class="two-col">
+            <div>
+              <div class="stat-row"><span>Total Earned</span><span class="val" id="st-total">R0</span></div>
+              <div class="stat-row"><span>Businesses Owned</span><span class="val" id="st-biz">0</span></div>
+              <div class="stat-row"><span>Days Survived</span><span class="val" id="st-days">0</span></div>
+              <div class="stat-row"><span>Load Shedding Survived</span><span class="val" id="st-ls">0</span></div>
+              <div class="stat-row"><span>Taxi Strikes Weathered</span><span class="val" id="st-ts">0</span></div>
+            </div>
+            <div>
+              <div class="stat-row"><span>Black Fridays</span><span class="val" id="st-bf">0</span></div>
+              <div class="stat-row"><span>Staff Hired</span><span class="val" id="st-sh">0</span></div>
+              <div class="stat-row"><span>Upgrades Bought</span><span class="val" id="st-ub">0</span></div>
+              <div class="stat-row"><span>Events Resolved</span><span class="val" id="st-ev">0</span></div>
+              <div class="stat-row"><span>Reputation</span><span class="val" id="st-rep">0%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 Achievements</div>
+          <div id="achievements-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        </div>
+      </div>
+
+    </div><!-- /center -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div id="right">
+      <h3>⚡ Live Status</h3>
+      <div class="stat-row"><span>Eskom</span><span class="val" id="eskom-status">On ✅</span></div>
+      <div class="stat-row"><span>Taxis</span><span class="val" id="taxi-status">Running ✅</span></div>
+      <div class="stat-row"><span>Market</span><span class="val" id="market-status">Open 🛒</span></div>
+      <div class="stat-row"><span>Weather</span><span class="val" id="weather-status">Sunny ☀️</span></div>
+
+      <div style="height:12px"></div>
+      <h3>💼 Quick Actions</h3>
+      <button class="btn btn-gold btn-full" style="margin-bottom:6px;font-size:12px" onclick="manualSell()">🛒 Serve Customers</button>
+      <button class="btn btn-green btn-full" style="margin-bottom:6px;font-size:12px" onclick="buyStock()">📦 Buy Stock (R20)</button>
+      <button class="btn btn-full" style="margin-bottom:6px;font-size:12px;background:var(--panel);color:var(--text);border:1px solid var(--border)" onclick="callSupplier()">📞 Call Supplier</button>
+
+      <div style="height:12px"></div>
+      <h3>🗓 Upcoming</h3>
+      <div id="upcoming-events" style="font-size:11px;color:var(--muted)"></div>
+
+      <div style="height:12px"></div>
+      <h3>💡 Tips</h3>
+      <div id="tip-box" style="font-size:11px;color:var(--muted);line-height:1.5;padding:6px;background:var(--card);border-radius:6px"></div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /game -->
+
+<!-- EVENT MODAL -->
+<div id="event-overlay">
+  <div id="event-box">
+    <div id="event-icon">⚡</div>
+    <div id="event-title">Event</div>
+    <div id="event-desc">Description</div>
+    <div id="event-choices"></div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="notif"></div>
+
+<!-- GAME SCRIPTS (order matters) -->
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
